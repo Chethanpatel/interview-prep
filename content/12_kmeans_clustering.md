@@ -20,6 +20,22 @@ Result: K tight clusters.
 
 ## 12.2 Formal Definition
 
+### 🔄 Visual: the K-Means loop (Lloyd's algorithm)
+
+```mermaid
+flowchart TD
+    INIT["Init K centers\n(k-means++ preferred)"] --> A["Assignment step\neach point -> nearest center"]
+    A --> U["Update step\nmove center to mean of its points"]
+    U --> Q{"Centers stopped moving?"}
+    Q -->|No| A
+    Q -->|Yes| DONE["Converged clusters"]
+    style A fill:#efe,stroke:#8a8
+    style U fill:#eef,stroke:#88a
+    style DONE fill:#fee,stroke:#a88
+```
+
+**Read it as**: assign every point to its closest center, then drag each center to the middle of its points; repeat until nothing moves.
+
 Given $n$ points $\mathbf{x}_i$ and K centers $\boldsymbol{\mu}_k$, K-Means minimizes **within-cluster sum of squares (WCSS)**:
 
 $$J = \sum_{k=1}^K \sum_{\mathbf{x}_i \in C_k} \|\mathbf{x}_i - \boldsymbol{\mu}_k\|^2$$

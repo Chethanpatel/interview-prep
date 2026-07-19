@@ -49,6 +49,22 @@ Compare to critical $t$ (df=39, $\alpha=0.05$, two-tailed) → ~2.02.
 
 ---
 
+### 🔄 Visual: the hypothesis-testing decision flow
+
+```mermaid
+flowchart TD
+    S["State H0 and Ha"] --> D["Choose alpha = 0.05"]
+    D --> T["Compute test statistic\n(t or z)"]
+    T --> P["Find p-value"]
+    P --> Q{"p < alpha?"}
+    Q -->|Yes| REJ["Reject H0\nevidence is surprising"]
+    Q -->|No| FAIL["Fail to reject H0\nnot enough evidence"]
+    style REJ fill:#fee,stroke:#a88
+    style FAIL fill:#eef,stroke:#88a
+```
+
+**Read it as**: small p-value = "this data would be unlikely if H0 were true" → reject the null.
+
 ## 2.2 p-values — How Surprised Are You?
 
 ### 🎯 Intuition First

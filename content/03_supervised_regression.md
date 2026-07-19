@@ -91,6 +91,21 @@ print(model.predict([[6]]))           # [97.]
 
 ---
 
+### 🔄 Visual: which regression model should I pick?
+
+```mermaid
+flowchart TD
+    Q1{"Relationship known\nmonotonic?"} -->|Yes| Q2{"Strictly straight\nline?"}
+    Q1 -->|No, curved/unknown| SPL["Spline / GAM"]
+    Q2 -->|Yes| LIN["Linear Regression\nOLS"]
+    Q2 -->|No, increasing/decreasing| ISO["Isotonic Regression\nshape-constrained"]
+    Q1 -->|Many features, nonlinear| REG["Regularized / Tree-based"]
+    style ISO fill:#efe,stroke:#8a8
+    style LIN fill:#eef,stroke:#88a
+```
+
+**Read it as**: if you *know* the trend only goes one way but isn't a straight line, isotonic is the safe, interpretable choice.
+
 ## 3.2 Isotonic Regression — Monotonic Shapes Without a Slope
 
 ### 🎯 Intuition First

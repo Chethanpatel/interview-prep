@@ -25,6 +25,24 @@ Optimization = **maximize objective, subject to constraints.**
 
 **MILP** = Linear objective + linear constraints, with some variables integer/binary (the "Mixed Integer" part).
 
+### 🔄 Visual: the optimization loop (your Gojek discount allocator)
+
+```mermaid
+flowchart TD
+    D["Define decision vars\nd_i = discount per user"] --> OBJ["Set objective\nmax total GTV = sum g_i(d_i)"]
+    OBJ --> CON["Add constraints\ncost <= budget; d_i in [0, 0.5]"]
+    CON --> SOLVE["Solve (PuLP / CBC)"]
+    SOLVE --> CHK{"Feasible &\nwithin time?"}
+    CHK -->|No| TUNE["Relax / tighten constraints\nor reduce segments"]
+    CHK -->|Yes| OUT["Allocations d_i"]
+    TUNE --> SOLVE
+    style OBJ fill:#efe,stroke:#8a8
+    style SOLVE fill:#eef,stroke:#88a
+    style OUT fill:#fee,stroke:#a88
+```
+
+**Read it as**: variables → objective → constraints → solver → check; if the solver can't finish or is infeasible, adjust and re-solve.
+
 ---
 
 ## 13.3 Why Linear?

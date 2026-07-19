@@ -4,6 +4,21 @@
 
 These 25 questions appear in nearly every SQL screen. Each has a clean, correct solution.
 
+### 🔄 Visual: the two ways to solve "Nth highest"
+
+```mermaid
+flowchart TD
+    Q["Find Nth highest salary"] --> A["Method A: subquery\nWHERE salary < (MAX) N-1 times"]
+    Q --> B["Method B: window\nDENSE_RANK() OVER (ORDER BY salary DESC)"]
+    B --> C{"Ties allowed?"}
+    C -->|Yes| D["Use DENSE_RANK"]
+    C -->|No, exact row| E["Use ROW_NUMBER"]
+    style A fill:#eef,stroke:#88a
+    style B fill:#efe,stroke:#8a8
+```
+
+**Read it as**: the window-function method is cleaner and handles ties explicitly; the nested-subquery method shows you understand set logic.
+
 ---
 
 ### Q1. Second Highest Salary

@@ -155,6 +155,22 @@ New prediction: $0.9 \times 2 = 1.8$ → closer to 3 ✓. Error decreased.
 
 ## 8.6 Training Loop (Full Picture)
 
+### 🔄 Visual: One training step (forward → backward → update)
+
+```mermaid
+flowchart LR
+    X["Input batch X"] --> FWD["Forward pass\ncompute activations a(l)"]
+    FWD --> LOSS["Loss J = L(y, y_hat)"]
+    LOSS --> BWD["Backward pass\nchain rule -> gradients dJ/dW"]
+    BWD --> UPD["optimizer.step()\nW <- W - eta * grad"]
+    UPD --> X
+    style FWD fill:#efe,stroke:#8a8
+    style BWD fill:#fee,stroke:#a88
+    style UPD fill:#eef,stroke:#88a
+```
+
+**Read it as**: data flows forward to compute a prediction + loss; the error flows backward to assign blame to every weight; then every weight takes one small downhill step.
+
 ```python
 import torch, torch.nn as nn
 

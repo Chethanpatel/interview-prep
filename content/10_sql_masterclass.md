@@ -37,6 +37,16 @@ Two spreadsheets. You want rows matched by a key (e.g., customer_id). A join dec
 
 ### 🔑 Venn Diagram Reference
 
+```mermaid
+flowchart TD
+    L["LEFT table"] --- R["RIGHT table"]
+    INNER["INNER JOIN\nonly matching rows"]:::c
+    LEFT["LEFT JOIN\nall left + matched right"]:::c
+    RIGHT["RIGHT JOIN\nall right + matched left"]:::c
+    FULL["FULL OUTER\nall rows from both"]:::c
+    classDef c fill:#eef,stroke:#88a
+```
+
 ```
 INNER:      LEFT∩RIGHT
 LEFT:       ALL LEFT (incl LEFT\RIGHT)

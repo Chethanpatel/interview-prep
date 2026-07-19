@@ -38,6 +38,22 @@ Now plot those 1,000 averages. **Magic happens**: The plot forms a beautiful **b
 3. **A/B Testing**: Comparing two sample means relies on CLT
 4. **Model Evaluation**: Cross-validation scores follow CLT
 
+### 🔄 Visual: how the sampling distribution of the mean is born
+
+```mermaid
+flowchart TD
+    POP["Population\n(any shape)"] --> S1["Random sample 1\nn=30 -> xbar1"]
+    POP --> S2["Random sample 2\nn=30 -> xbar2"]
+    POP --> Sk["Random sample k\nn=30 -> xbark"]
+    S1 --> H["Histogram of xbar1..xbark"]
+    S2 --> H
+    Sk --> H
+    H --> B["Bell curve!\nNormal, mean=mu, SE=sigma/sqrt(n)"]
+    style B fill:#efe,stroke:#8a8
+```
+
+**Read it as**: draw many samples, compute each mean, pile the means up — the pile is Normal even if the population wasn't.
+
 ### 🎯 Interview Nuggets
 
 | Question | Answer |

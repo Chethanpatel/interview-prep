@@ -82,6 +82,21 @@ print(np.exp(clf.coef_))            # odds ratios
 
 ---
 
+### 🔄 Visual: picking a classification model
+
+```mermaid
+flowchart TD
+    Q1{"Need calibrated\nprobabilities?"} -->|Yes| Q2{"Linearly separable\n-ish?"}
+    Q1 -->|No, complex boundaries| RF["Random Forest / XGBoost"]
+    Q2 -->|Yes| LOG["Logistic Regression"]
+    Q2 -->|No| DT["Decision Tree / Tree ensemble"]
+    Q1 -->|Small data, interpret| KNN["KNN\n(after scaling)"]
+    style LOG fill:#eef,stroke:#88a
+    style RF fill:#efe,stroke:#8a8
+```
+
+**Read it as**: want probabilities + simple? logistic. want accuracy + non-linear? trees/ensembles. tiny interpretable? KNN or a single tree.
+
 ## 4.2 Decision Trees — Ask Questions, Split Data
 
 ### 🎯 Intuition First

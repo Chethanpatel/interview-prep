@@ -29,6 +29,32 @@ Imagine a hiring committee deciding on a candidate.
 
 **Mnemonic**: **Bag** = **B**ootstrap **A**ggregat**g** (parallel, variance). **Boost** = build up sequentially (bias).
 
+### 🔄 Visual: Bagging vs Boosting (how they actually run)
+
+```mermaid
+flowchart TD
+    subgraph BAG["BAGGING — parallel"]
+        B0["Bootstrap sample 1"] --> BT1["Train Tree 1"]
+        B1["Bootstrap sample 2"] --> BT2["Train Tree 2"]
+        Bn["Bootstrap sample B"] --> BTn["Train Tree B"]
+        BT1 --> BV["Average / Majority Vote"]
+        BT2 --> BV
+        BTn --> BV
+    end
+    subgraph BOOST["BOOSTING — sequential"]
+        I["Start: F0 = mean"] --> R1["Fit tree to residuals of F0"]
+        R1 --> U1["F1 = F0 + eta * Tree1"]
+        U1 --> R2["Fit tree to residuals of F1"]
+        R2 --> U2["F2 = F1 + eta * Tree2"]
+        U2 --> RN["... repeat M rounds"]
+        RN --> OUT["F_M = final ensemble"]
+    end
+    style BAG fill:#eef,stroke:#88a
+    style BOOST fill:#fee,stroke:#a88
+```
+
+**Read it as**: Bagging builds all trees independently and votes. Boosting builds one tree at a time, each one fixing the errors of the combined model so far.
+
 ---
 
 ## 5.2 Random Forest — Bagging with Trees

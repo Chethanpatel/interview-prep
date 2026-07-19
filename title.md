@@ -23,5 +23,7 @@
 11. Top 25 SQL Interview Questions
 12. K-Means Clustering (Unsupervised)
 13. Optimization with PuLP (MILP)
+14. Isotonic Regression — Deep Dive ★
+15. XGBoost — Deep Dive ★
 
 ---

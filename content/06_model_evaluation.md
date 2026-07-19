@@ -82,6 +82,22 @@ Output gives per-class **precision, recall, f1-score, support** (support = count
 
 ---
 
+### 🔄 Visual: which metric should you trust?
+
+```mermaid
+flowchart TD
+    S["Pick a model metric"] --> Q1{"Classes balanced?"}
+    Q1 -->|No, rare events| Q2{"Cost of FN high?\nmissed fraud/disease"}
+    Q1 -->|Yes| ACC["Accuracy + ROC-AUC"]
+    Q2 -->|Yes| REC["Maximize Recall\n(and PR-AUC)"]
+    Q2 -->|No, cost of FP high| PREC["Maximize Precision"]
+    Q2 -->|Balance| F1["F1-score"]
+    style REC fill:#fee,stroke:#a88
+    style PREC fill:#efe,stroke:#8a8
+```
+
+**Read it as**: imbalance flips you away from accuracy; then you weigh the cost of the two error types.
+
 ## 6.3 ROC Curve & AUC — Threshold-Free Performance
 
 ### 🎯 Intuition First

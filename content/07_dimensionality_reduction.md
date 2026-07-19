@@ -43,6 +43,22 @@ Given data matrix $\mathbf{X}$ (n samples × p features), centered:
 
 ---
 
+### 🔄 Visual: the PCA pipeline
+
+```mermaid
+flowchart LR
+    X["Raw data n x p"] --> C["Center columns\n(subtract mean)"]
+    C --> COV["Covariance matrix C = Xc^T Xc / (n-1)"]
+    COV --> EIG["Eigendecomposition\nC v_k = lambda_k v_k"]
+    EIG --> SORT["Sort lambdas desc\nPC1 = largest"]
+    SORT --> PROJ["Project Z = Xc · V_k\ntop k components"]
+    style COV fill:#efe,stroke:#8a8
+    style EIG fill:#eef,stroke:#88a
+    style PROJ fill:#fee,stroke:#a88
+```
+
+**Read it as**: center → capture variance structure in the covariance matrix → eigen-decompose to get ranked axes → project onto the top-k axes.
+
 ## 7.3 Eigenvalues & Eigenvectors — The Math Heart
 
 ### 🎯 Intuition

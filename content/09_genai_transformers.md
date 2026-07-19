@@ -56,6 +56,25 @@ $$\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$
 
 Run attention in **parallel** across $h$ heads, each learning different relationships (syntax, coreference, semantics), then concatenate:
 
+### 🔄 Visual: Scaled Dot-Product Attention in one picture
+
+```mermaid
+flowchart LR
+    IN["Input tokens"] --> EMB["Embeddings + Positional"]
+    EMB --> Q["Q = Wq·x"]
+    EMB --> K["K = Wk·x"]
+    EMB --> V["V = Wv·x"]
+    Q --> SCORE["Scores = Q·K^T / sqrt(d_k)"]
+    SCORE --> SM["Softmax -> weights"]
+    SM --> OUT["Output = weights · V"]
+    V --> OUT
+    style SCORE fill:#efe,stroke:#8a8
+    style SM fill:#fee,stroke:#a88
+    style OUT fill:#eef,stroke:#88a
+```
+
+**Read it as**: each token asks "what should I pay attention to?" via Q matching K; softmax turns matches into weights; the output is a weighted blend of the V vectors.
+
 $$\text{MultiHead}(Q,K,V) = \text{Concat}(head_1,...,head_h)W^O$$
 
 ### 🔑 Encoder-Decoder (Original Transformer)
